@@ -1,27 +1,20 @@
 plugins {
-    `java-library`
-    alias(libs.plugins.jcommon)
-    alias(libs.plugins.bundler)
+    alias(libs.plugins.paperPlugin)
 }
 
-jcommon {
-    javaVersion = JavaVersion.VERSION_25
-
-    setupPaperRepository()
-    commonRepositories {
-        mavenCentral()
-        maven("https://repo.extendedclip.com/releases/")
-    }
-
-    commonDependencies {
-        compileOnly(libs.configurate.yaml)
-        compileOnly(libs.paper.api)
-        compileOnly(libs.placeholder.api)
-        implementation(libs.mcmsgdef)
-    }
+repositories {
+    mavenCentral()
+    maven("https://repo.extendedclip.com/releases/")
 }
 
-bundler {
-    replacePluginVersionForPaper(version)
-    copyToRootBuildDirectory("Scoreboard-$version.jar")
+paperPlugin {
+    paper(libs.paper.api)
+    paperDescriptor()
+    jarName = "Scoreboard-${project.version}"
+}
+
+dependencies {
+    compileOnly(libs.configurate.yaml)
+    compileOnly(libs.placeholder.api)
+    implementation(libs.mcmsgdef)
 }

@@ -4,6 +4,11 @@ plugins {
 
 repositories {
     mavenCentral()
+    maven("https://repo.papermc.io/repository/maven-public/") {
+        content {
+            includeGroup("org.geysermc.configurate")
+        }
+    }
     maven("https://repo.extendedclip.com/releases/")
 }
 

@@ -1,6 +1,7 @@
 name: Scoreboard
 version: "${projectVersion}"
 main: net.okocraft.scoreboard.ScoreboardPlugin
+loader: net.okocraft.scoreboard.ScoreboardLoader
 api-version: "1.21"
 
 dependencies:
